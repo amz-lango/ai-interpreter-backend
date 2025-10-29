@@ -32,7 +32,21 @@ class User(Base):
     preferred_lang = Column(String(10), nullable=True, default="en")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    profile = relationship("UserProfile", back_populates="user", uselist=False)
 
+
+class UserProfile(Base):
+    """Authentication profile for a user (email + password)."""
+    __tablename__ = "user_profile"
+
+    # Use user_id as the primary key for 1:1 relation
+    user_id = Column(String, ForeignKey("user.id"), primary_key=True)
+    email = Column(String(255), unique=True, nullable=False)
+    password_hash = Column(String(255), nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+    # Relationship
+    user = relationship("User", back_populates="profile", uselist=False)
 
 class CodeSession(Base):
     """Code execution session model."""

@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from .core.config import settings
 from .core.logging import get_logger, setup_logging
 from .db.session import create_tables
-from .api.v1 import routes_auth
+from .api.v1 import routes_auth, routes_users
 
 # Setup logging
 setup_logging()
@@ -52,6 +52,12 @@ app.add_middleware(
 )
 
 # Include API routes
+app.include_router(
+    routes_users.router,
+    prefix="/api/v1/users",
+    tags=["users"]
+)
+
 app.include_router(
     routes_auth.router,
     prefix="/api/v1/auth",
